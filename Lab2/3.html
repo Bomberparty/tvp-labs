@@ -9,10 +9,22 @@
   <body>
     <table class="page-layout">
       <tr>
+        <td class="sidebar">
+          <div class="content-block">
+            <img
+              src="confetti.png"
+              alt="Декоративное изображение"
+              class="logo-image"
+            />
+            <span class="image-caption"><i>Пример боковой панели</i></span>
+          </div>
+        </td>
+
         <td class="main-content">
           <nav>
             <a class="nav-link" href="index.html">← Главная</a>
           </nav>
+          <hr />
 
           <div class="content-block">
             <h1>Инструменты</h1>
@@ -36,36 +48,17 @@
           </div>
         </td>
 
-        <td class="sidebar">
+        <td class="sidebar2">
           <div class="content-block">
-            <div class="logo-group">
-              <a
-                href="https://ru.wikipedia.org/wiki/Visual_Studio_Code"
-                class="logo-link"
-                target="_blank"
-              >
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Visual_Studio_Code_1.35_icon.svg/120px-Visual_Studio_Code_1.35_icon.svg.png"
-                  alt="VSCode"
-                  class="logo-image"
-                />
-              </a>
-              <a
-                href="https://ru.wikipedia.org/wiki/Vim"
-                class="logo-link"
-                target="_blank"
-              >
-                <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Vimlogo.svg"
-                  alt="Vim"
-                  class="logo-image"
-                />
-              </a>
-            </div>
-
-            <span class="image-caption"
-              >Логотипы редакторов (кликабельные)</span
-            >
+            <span class="brand"><b>Инструменты:</b></span>
+            <dl class="skills-list">
+              <dt><i>Редакторы:</i></dt>
+              <dd>VSCode, Vim</dd>
+              <dt><i>Системы контроля версий:</i></dt>
+              <dd>Git</dd>
+              <dt><i>Другие инструменты:</i></dt>
+              <dd>Docker, Make</dd>
+            </dl>
           </div>
         </td>
       </tr>
@@ -73,7 +66,7 @@
 
     <p class="footer-note">
       <sub
-        >Страница создана с использованием современных CSS-практик&copy;.</sub
+        >Создано с использованием HTML и CSS by brpxd.</sub
       >
     </p>
   </body>

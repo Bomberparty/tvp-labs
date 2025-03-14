@@ -8,7 +8,6 @@
   </head>
   <body>
     <h1 class="main-header">Добро пожаловать на страницу программиста!</h1>
-
     <nav>
       <ul class="nav-list">
         <li><a class="nav-link" href="1.html">О программисте</a></li>
@@ -17,21 +16,51 @@
         <li><a class="nav-link" href="4.html">Увлечения</a></li>
       </ul>
     </nav>
+    <hr />
 
-    <div class="content-block">
-      <p>
-        Этот сайт рассказывает о программисте, который обожает язык C и имеет
-        множество других интересов.
-      </p>
+    <table class="page-layout">
+      <tr>
+        <td class="sidebar">
+          <div class="content-block">
+            <img
+              src="confetti.png"
+              alt="Декоративное изображение"
+              class="logo-image"
+            />
+            <span class="image-caption"><i>Пример боковой панели</i></span>
+          </div>
+        </td>
 
-      <blockquote class="quote">
-        <em
-          >"Программирование — это искусство создавать мир из нулей и
-          единиц."</em
-        >
-        <sub class="quote-author">- Нарыжный И. Д.</sub>
-      </blockquote>
-    </div>
+        <td class="main-content">
+          <div class="content-block">
+            <p>
+              Этот сайт рассказывает о программисте, который обожает язык C и
+              имеет множество других интересов.
+            </p>
+
+            <blockquote class="quote">
+              <em
+                >"Программирование — это искусство создавать мир из нулей и
+                единиц."</em
+              >
+              <sub class="quote-author">- Нарыжный И. Д.</sub>
+            </blockquote>
+          </div>
+        </td>
+
+        <td class="sidebar2">
+          <div class="content-block">
+            <span class="brand"><b>Специализация:</b></span>
+            <dl class="skills-list">
+              <dt><i>Системное</i></dt>
+              <dd>программирование</dd>
+              <dt><i>Веб</i></dt>
+              <dd>разработка</dd>
+            </dl>
+          </div>
+        </td>
+      </tr>
+    </table>
 
     <p class="footer-note">Создано с использованием HTML и CSS by brpxd.</p>
   </body>

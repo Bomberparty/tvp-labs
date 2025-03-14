@@ -9,28 +9,6 @@
   <body>
     <table class="page-layout">
       <tr>
-        <td class="main-content">
-          <nav>
-            <a class="nav-link" href="index.html">← Главная</a>
-          </nav>
-
-          <div class="content-block">
-            <h1>Увлечения</h1>
-            <p>Помимо программирования, он увлекается:</p>
-
-            <ul class="skills-list">
-              <li>Математикой и решением сложных задач.</li>
-              <li>Изучением новых языков программирования.</li>
-              <li>Чтением технической литературы.</li>
-              <li>Играми, где можно применить свои навыки программирования.</li>
-            </ul>
-
-            <blockquote class="quote">
-              "Программирование — это не только работа, но и хобби."
-            </blockquote>
-          </div>
-        </td>
-
         <td class="sidebar">
           <div class="content-block">
             <img
@@ -39,7 +17,51 @@
               class="logo-image"
               style="max-width: 200px"
             />
-            <span class="image-caption">Книги — источник знаний</span>
+            <span class="image-caption">Книги — <em>источник знаний</em></span>
+          </div>
+        </td>
+        
+        <td class="main-content">
+          <nav>
+            <a class="nav-link" href="index.html">← Главная</a>
+          </nav>
+          <hr />
+
+          <div class="content-block">
+            <h1>Увлечения</h1>
+            <p>Помимо программирования, он увлекается:</p>
+
+            <dl class="skills-list">
+              <dt><b>Математика</b></dt>
+              <dd>Решение сложных задач <i>и головоломок</i></dd>
+
+              <dt><b>Литература</b></dt>
+              <dd>Чтение технических <sub>и художественных</sub> книг</dd>
+
+              <dt><b>Игры</b></dt>
+              <dd>
+                Разработка модификаций <br /><span class="brand"
+                  >(моддинг)</span
+                >
+              </dd>
+            </dl>
+
+            <blockquote class="quote">
+              "Программирование — это не только работа, но и хобби."
+            </blockquote>
+          </div>
+        </td>
+
+        <td class="sidebar2">
+          <div class="content-block">
+            <a href="#" class="logo-link">
+              <img
+                src="confetti.png"
+                alt="Дополнительно"
+                class="logo-image"
+              />
+            </a>
+            <span class="image-caption"><b>Дополнительные материалы</b></span>
           </div>
         </td>
       </tr>
@@ -47,7 +69,7 @@
 
     <p class="footer-note">
       <sub
-        >Страница создана с использованием современных CSS-практик&copy;.</sub
+        >Создано с использованием HTML и CSS by brpxd.</sub
       >
     </p>
   </body>

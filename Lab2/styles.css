@@ -30,8 +30,6 @@ body {
   display: flex;
   gap: 2rem;
   justify-content: center;
-  border-bottom: 2px solid #e0e0e0;
-  margin-bottom: 2rem;
 }
 
 .nav-link {
@@ -78,11 +76,17 @@ body {
 }
 
 .main-content {
-  padding-right: 2rem;
+  padding-inline: 2rem;
   vertical-align: top;
 }
 
 .sidebar {
+  padding-right: 2rem;
+  vertical-align: top;
+  border-right: 1px solid #eee;
+}
+
+.sidebar2 {
   padding-left: 2rem;
   vertical-align: top;
   border-left: 1px solid #eee;
