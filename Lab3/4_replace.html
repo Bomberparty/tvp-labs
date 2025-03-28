@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>
+      Дано натуральное число n. Переставить местами первую и последнюю цифры
+      этого числа.
+    </p>
+    <p id="answer">Ответ:</p>
+    <button onclick="swapDigits()">Start</button>
+    <script>
+      function swapDigits() {
+        let n = prompt("Введите натуральное число:");
+
+        if (!n || isNaN(n) || parseInt(n) <= 0) {
+          alert("Ошибка: введите натуральное число!");
+          return;
+        }
+
+        let numStr = n.toString();
+        let result = n;
+
+        if (numStr.length !== 1) {
+          let firstDigit = numStr[0];
+          let lastDigit = numStr[numStr.length - 1];
+          let middlePart = numStr.substring(1, numStr.length - 1);
+          result = lastDigit + middlePart + firstDigit;
+        }
+        
+        let ans_el = document.getElementById("answer");
+        ans_el.innerHTML = `Ответ: ${result}`;   
+      }
+    </script>
+  </body>
+</html>

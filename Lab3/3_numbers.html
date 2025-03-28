@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <p>
+      Определить количество М-значных натуральных чисел, у которых сумма цифр,
+      стоящих в нечетных разрядах, равна N (1 < N < 90, 5 < М < 20).
+    </p>
+    <button onclick="countNumbers()">Start</button>
+    <script>
+      function countNumbers() {
+        const M = parseInt(prompt("Введите M (5 < M < 20):"));
+        const N = parseInt(prompt("Введите N (1 < N < 90):"));
+
+        if (isNaN(M) || isNaN(N) || M < 5 || M > 20 || N < 1 || N > 90) {
+          alert("Некорректные входные данные");
+          return;
+        }
+
+        let count = 0;
+        const start = 10 ** (M - 1);
+        const end = 10 ** M - 1;
+
+        for (let num = start; num <= end; num++) {
+          const digits = String(num).split("").map(Number);
+          let sum = 0;
+          for (let i = 0; i < digits.length; i += 2) {
+            sum += digits[i];
+          }
+          if (sum === N) count++;
+        }
+
+        alert(count > 0 ? `Количество чисел: ${count}` : "нет");
+      }
+    </script>
+  </body>
+</html>

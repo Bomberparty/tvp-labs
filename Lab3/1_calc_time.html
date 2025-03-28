@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Время через минуту</title>
+</head>
+<body>
+    <p>
+        Запросите ввод времени в часах и минутах.
+    </p>
+    <p>
+        Определите время, которое будет через минуту. Предусмотреть три случая:
+    </p>
+    <ol type="a">
+        <li>увеличение только минут;</li>
+        <li>увеличение числа часов обнуление числа минут;</li>
+        <li>переход через полночь (00:00);</li>
+    </ol>
+    <button onclick="calculateTime()">Start</button>
+    <script>
+        function calculateTime() {
+            let hours = parseInt(prompt("Введите часы (0-23):"));
+            let minutes = parseInt(prompt("Введите минуты (0-59):"));
+
+            if (isNaN(hours) || isNaN(minutes) || hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
+                alert("Некорректный ввод времени!");
+                return;
+            }
+
+            minutes += 1;
+
+            if (minutes === 60) {
+                minutes = 0;
+                hours += 1;
+                if (hours === 24) {
+                    hours = 0;
+                }
+            }
+
+            const formattedHours = hours.toString().padStart(2, '0');
+            const formattedMinutes = minutes.toString().padStart(2, '0');
+
+            alert(`Через минуту будет: ${formattedHours}:${formattedMinutes}`);
+        }
+    </script>
+</body>
+</html>
