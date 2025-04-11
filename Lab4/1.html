@@ -52,7 +52,8 @@
       <button onclick="handleDaysCalculation()">Вычислить дни</button>
     </div>
 
-    <div class="input-group">
+    <div class="input-group" id="sumInput">
+      <p onclick="handleNewClick()">Последнее задание</p>
       <input type="text" id="startNumber" placeholder="Начальный номер" />
       <input type="text" id="countNumber" placeholder="Количество" />
       <button onclick="handleSequenceCalculation()">Вычислить сумму</button>
@@ -86,6 +87,13 @@
           "Декабря",
         ],
       };
+
+      function handleNewClick() {
+        const sumInput = document.getElementById("sumInput");
+        sumInput.innerHTML += `<i>Найти и вывести на HTML - странице сумму заданного количества членов числовой
+последовательности, начиная с указанного (по номеру), задав эти параметры
+следующим далее образом (см. ниже следующие пп.).</i>`;
+      }
 
       function handleZeroCalculation() {
         const input = document.getElementById("numberInput").value;
