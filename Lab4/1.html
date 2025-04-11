@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Лабораторная работа №4 (Вариант 16)</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 20px;
+      }
+      .input-group {
+        margin: 10px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 20px 0;
+      }
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="input-group">
+      <input
+        type="text"
+        id="numberInput"
+        placeholder="Введите число N (N > 9)"
+      />
+      <button onclick="handleZeroCalculation()">Посчитать нули</button>
+      <p id="zeroResult"></p>
+    </div>
+
+    <table>
+      <tr>
+        <td id="dateLine1"></td>
+      </tr>
+      <tr>
+        <td id="dateLine2"></td>
+      </tr>
+    </table>
+
+    <p id="sessionDays"></p>
+
+    <div class="input-group">
+      <p id="memorableDays">Дней после памятной даты:</p>
+      <button onclick="handleDaysCalculation()">Вычислить дни</button>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="startNumber" placeholder="Начальный номер" />
+      <input type="text" id="countNumber" placeholder="Количество" />
+      <button onclick="handleSequenceCalculation()">Вычислить сумму</button>
+      <p id="sequenceResult"></p>
+    </div>
+
+    <script>
+      const dataStore = {
+        sessionDate: new Date(2025, 5, 10),
+        daysOfWeek: [
+          "Воскресенье",
+          "Понедельник",
+          "Вторник",
+          "Среда",
+          "Четверг",
+          "Пятница",
+          "Суббота",
+        ],
+        months: [
+          "Января",
+          "Февраля",
+          "Марта",
+          "Апреля",
+          "Мая",
+          "Июня",
+          "Июля",
+          "Августа",
+          "Сентября",
+          "Октября",
+          "Ноября",
+          "Декабря",
+        ],
+      };
+
+      function handleZeroCalculation() {
+        const input = document.getElementById("numberInput").value;
+        const result = calculateZeros(input);
+        document.getElementById(
+          "zeroResult",
+        ).textContent = `Количество нулей: ${result}`;
+      }
+
+
+
+      function calculateZeros(numStr) {
+        if (!/^[1-9]\d+$/.test(numStr)) return "Ошибка ввода";
+
+        let digits = numStr.split("").reverse();
+        while (digits[0] === "0") digits.shift();
+
+        return [digits.filter((d) => d === "0").length];
+      }
+
+      const now = new Date();
+
+      document.getElementById(
+        "dateLine1",
+      ).textContent = `${now.getFullYear()}, ${now.getDate()} ${
+        dataStore.months[now.getMonth()]
+      }`;
+      document.getElementById("dateLine2").textContent =
+        dataStore.daysOfWeek[now.getDay()];
+
+      document.getElementById(
+        "sessionDays",
+      ).textContent = `До сессии: ${Math.ceil(
+        (dataStore.sessionDate - now) / 86400000,
+      )} дней`;
+
+      function handleDaysCalculation() {
+        let memorableDate = [];
+        memorableDate = [
+          ...memorableDate,
+          parseInt(prompt("Какая дата для вас памятная? Введите год")),
+        ];
+
+        memorableDate = [
+          ...memorableDate,
+          parseInt(prompt("Какая дата для вас памятная? Введите месяц")) - 1,
+        ];
+
+        memorableDate = [
+          ...memorableDate,
+          parseInt(prompt("Какая дата для вас памятная? Введите число")),
+        ];
+        const daysText = calculateDays(memorableDate);
+        document.getElementById(
+          "memorableDays",
+        ).textContent = `С памятной даты прошло ${daysText} дней`;
+      }
+
+      function calculateDays(memorableDate) {
+        const memDate = new Date(
+          memorableDate[0],
+          memorableDate[1],
+          memorableDate[2],
+        );
+        return `${Math.floor((now - memDate) / 86400000)}`;
+      }
+
+      function handleSequenceCalculation() {
+        const start = document.getElementById("startNumber").value;
+        const count = document.getElementById("countNumber").value;
+        const result = calculateSequence(start, count);
+        document.getElementById("sequenceResult").textContent =
+          result instanceof Error ? result.message : `Сумма: ${result}`;
+      }
+
+      function calculateSequence(start, count) {
+        if (!/^\d+$/.test(start) || !/^\d+$/.test(count))
+          return new Error("Некорректный ввод");
+
+        start = parseInt(start);
+        count = parseInt(count);
+        let sum = 0;
+
+        for (let i = start; i < start + count; i++) {
+          sum += Math.pow(i - 2, 2);
+        }
+        return sum;
+      }
+    </script>
+  </body>
+</html>
