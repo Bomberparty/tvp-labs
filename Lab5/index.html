@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Лабораторная работа №5</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="column graph-column">
+        <h2>График функции x·cos(1-x)</h2>
+        <div class="graph-container" id="graph-container">
+        </div>
+        <div class="controls">
+          <button onclick="updateGraph(1.1)">Увеличить (+)</button>
+          <button onclick="updateGraph(0.9)">Уменьшить (-)</button>
+          <button onclick="moveGraph(10, 0)">Вправо →</button>
+          <button onclick="moveGraph(-10, 0)">← Влево</button>
+          <button onclick="moveGraph(0, 10)">Вниз ↓</button>
+          <button onclick="moveGraph(0, -10)">Вверх ↑</button>
+        </div>
+      </div>
+
+      <div class="column poker-column">
+        <h2>Покерная раздача</h2>
+        <div class="poker-controls">
+          <button onclick="generateRandomHand()">Сгенерировать раздачу</button>
+        </div>
+        <div class="cards-container" id="cards-container">
+        </div>
+        <div class="result" id="poker-result">
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js" defer></script>
+    </script>
+  </body>
+</html>
