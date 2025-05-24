@@ -121,12 +121,17 @@ $(document).ready(() => {
     }
 
     function createBookCard(book) {
+        const authorLabel = book.authors.length > 1 ? "Авторы" : "Автор";
+        
         return $(`
             <div class="book-item">
                 <h3 class="book-title">${book.title}</h3>
                 <div class="book-meta">
+                    <p>${authorLabel}: ${book.authors.join(", ")}</p>
                     <p>Держатель: ${book.holder}</p>
                     <p>Дата возврата: ${book.returnDate}</p>
+                    ${book.publisher ? `<p>Издательство: ${book.publisher}</p>` : ''}
+                    ${book.year ? `<p>Год издания: ${book.year}</p>` : ''}
                 </div>
             </div>
         `);
