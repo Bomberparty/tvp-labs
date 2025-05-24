@@ -110,6 +110,7 @@ $(document).ready(() => {
             </div>
         `;
         $(".content").html(html);
+        renderGroupedBooks(books);
         $("#apply").click(applyFilters);
     }
 
