@@ -1,0 +1,50 @@
+.tabs {
+    border-bottom: 2px solid #4CAF50;
+    margin-bottom: 20px;
+}
+
+.tab {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 0 5px;
+    background: #f0f0f0;
+    border-radius: 5px 5px 0 0;
+    cursor: pointer;
+    text-decoration: none;
+    color: #333;
+}
+
+.tab.active {
+    background: #4CAF50;
+    color: white;
+}
+
+/* Фильтры */
+.filters {
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filters input, .filters button {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#apply-filters {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* Контент */
+.book-item {
+    background: #fff;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}

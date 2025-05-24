@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Библиотека</title>
+    <meta charset="UTF-8">
+    <link href="stylesheets/reset.css" rel="stylesheet">
+    <link href="stylesheets/style.css" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <div class="container">
+            <div class="tabs">
+                <a href="#" class="tab active" data-tab="new">Новые</a>
+                <a href="#" class="tab" data-tab="old">Старые</a>
+                <a href="#" class="tab" data-tab="authors">Авторы</a>
+                <a href="#" class="tab" data-tab="add">Добавить</a>
+            </div>
+
+            <div class="filters">
+                <input type="date" id="filter-date" placeholder="Дата возврата">
+                <input type="text" id="filter-holder" placeholder="ФИО держателя">
+                <input type="text" id="filter-authors" placeholder="Авторы (через запятую)">
+                <button id="apply-filters">Применить</button>
+            </div>
+
+            <div class="content"></div>
+        </div>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
