@@ -225,7 +225,19 @@ function generateStraightHand() {
 }
 
 function generateRandomHand() {
-    const hand = generateStraightHand();
+    const hand = [];
+    const usedCards = new Set();
+    
+    while (hand.length < 5) {
+        const card = generateRandomCard();
+        const cardKey = `${card.rank}-${card.suit}`;
+        
+        if (!usedCards.has(cardKey)) {
+            usedCards.add(cardKey);
+            hand.push(card);
+        }
+    }
+    
     displayCards(hand);
     evaluateHand(hand);
 }
