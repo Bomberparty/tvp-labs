@@ -1,0 +1,649 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+data/books.json
+index.html
+scripts/app.js
+stylesheets/reset.css
+stylesheets/style.css
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="data/books.json">
+[
+    {
+        "returnDate": "2023-10-01",
+        "holder": "Иванов И.И.",
+        "title": "JavaScript: Сильные стороны",
+        "publisher": "Питер",
+        "year": 2020,
+        "authors": ["Дуглас Крокфорд"]
+    },
+    {
+        "returnDate": "2023-10-15",
+        "holder": "Петрова А.А.",
+        "title": "Чистый код",
+        "publisher": "Манн, Иванов и Фербер",
+        "year": 2018,
+        "authors": ["Роберт Мартин"]
+    }
+]
+</file>
+
+<file path="index.html">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Библиотека</title>
+    <meta charset="UTF-8">
+    <link href="stylesheets/reset.css" rel="stylesheet">
+    <link href="stylesheets/style.css" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <div class="container">
+            <nav class="tabs">
+                <a href="#" class="tab active" data-tab="new">Новые</a>
+                <a href="#" class="tab" data-tab="old">Старые</a>
+                <a href="#" class="tab" data-tab="filter">Фильтры</a>
+                <a href="#" class="tab" data-tab="add">Добавить</a>
+            </nav>
+            <div class="content"></div>
+        </div>
+    </main>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
+</file>
+
+<file path="scripts/app.js">
+// Основной модуль приложения
+const LibraryApp = (() => {
+    // Конфигурация
+    const config = {
+        dataUrl: "data/books.json",
+        tabs: ["new", "old", "filter", "add"],
+    };
+
+    // Состояние приложения
+    let state = {
+        books: [],
+        filteredBooks: [],
+    };
+
+    // Инициализация приложения
+    const init = () => {
+        loadData().then(() => {
+            setupEventListeners();
+            renderTab("new");
+        });
+    };
+
+    // Загрузка данных
+    const loadData = () => {
+        return $.getJSON(config.dataUrl)
+            .done((data) => (state.books = data))
+            .fail(() => console.error("Ошибка загрузки данных"));
+    };
+
+    // Настройка обработчиков событий
+    const setupEventListeners = () => {
+        $(document).on("click", ".tab", function () {
+            const tab = $(this).data("tab");
+            $(".tab").removeClass("active");
+            $(this).addClass("active");
+            renderTab(tab);
+        });
+
+        $(document).on("click", "#apply-filters", applyFilters);
+        $(document).on("click", "#add-book", addBookHandler);
+    };
+
+    // Рендер активной вкладки
+    const renderTab = (tabId) => {
+        $(".content").empty();
+
+        switch (tabId) {
+            case "new":
+                renderBooks([...state.books].reverse());
+                break;
+            case "old":
+                renderBooks(state.books);
+                break;
+            case "filter":
+                renderFilterTab();
+                break;
+            case "add":
+                renderAddForm();
+                break;
+        }
+    };
+
+    // Общий рендер книг
+    const renderBooks = (books) => {
+        const $container = $('<div class="books-container">');
+        books.forEach((book) => $container.append(createBookCard(book)));
+        $(".content").append($container);
+    };
+
+    // Создание карточки книги
+    const createBookCard = (book) => {
+        return $(`
+            <div class="book-item">
+                <h3 class="book-title">${book.title}</h3>
+                <div class="book-meta">
+                    <p>Держатель: <span>${book.holder}</span></p>
+                    <p>Авторы: <span>${book.authors.join(", ")}</span></p>
+                    <p>Дата возврата: <span>${book.returnDate}</span></p>
+                    <p>Издательство: <span>${book.publisher} (${
+            book.year
+        })</span></p>
+                </div>
+            </div>
+        `);
+    };
+
+    // Рендер вкладки фильтров
+    const renderFilterTab = () => {
+        const filterHTML = `
+            <div class="filter-panel">
+                <div class="filter-group">
+                    <input type="date" id="filter-date" class="filter-input" 
+                           placeholder="Дата возврата">
+                    <input type="text" id="filter-holder" class="filter-input" 
+                           placeholder="ФИО держателя">
+                    <input type="text" id="filter-authors" class="filter-input" 
+                           placeholder="Авторы (через запятую)">
+                </div>
+                <button id="apply-filters" class="primary-button">Применить фильтры</button>
+                <div id="filter-results" class="books-container"></div>
+            </div>
+        `;
+
+        $(".content").html(filterHTML);
+        renderBooks(state.books); // Показ всех книг по умолчанию
+    };
+
+    // Применение фильтров
+    const applyFilters = () => {
+        const filters = {
+            date: $("#filter-date").val(),
+            holder: $("#filter-holder").val().trim().toLowerCase(),
+            authors: $("#filter-authors")
+                .val()
+                .split(",")
+                .map((a) => a.trim().toLowerCase()),
+        };
+
+        state.filteredBooks = state.books.filter((book) => {
+            const matchesDate =
+                !filters.date || book.returnDate === filters.date;
+            const matchesHolder =
+                !filters.holder ||
+                book.holder.toLowerCase().includes(filters.holder);
+            const matchesAuthors =
+                filters.authors[0] === "" ||
+                filters.authors.some((a) =>
+                    book.authors.some((b) => b.toLowerCase().includes(a)),
+                );
+
+            return matchesDate && matchesHolder && matchesAuthors;
+        });
+
+        $("#filter-results").empty();
+        state.filteredBooks.forEach((book) =>
+            $("#filter-results").append(createBookCard(book)),
+        );
+    };
+
+    // Рендер формы добавления
+    const renderAddForm = () => {
+        const formHTML = `
+            <div class="add-form">
+                <h2>Добавление новой книги</h2>
+                <input type="date" id="new-return-date" required>
+                <input type="text" id="new-holder" placeholder="ФИО держателя" required>
+                <input type="text" id="new-title" placeholder="Название книги" required>
+                <input type="text" id="new-publisher" placeholder="Издательство">
+                <input type="number" id="new-year" placeholder="Год издания">
+                <input type="text" id="new-authors" placeholder="Авторы (через запятую)" required>
+                <button id="add-book" class="primary-button">Добавить книгу</button>
+            </div>
+        `;
+        $(".content").html(formHTML);
+    };
+
+    // Обработчик добавления книги
+    const addBookHandler = () => {
+        const newBook = {
+            returnDate: $("#new-return-date").val(),
+            holder: $("#new-holder").val(),
+            title: $("#new-title").val(),
+            publisher: $("#new-publisher").val(),
+            year: $("#new-year").val(),
+            authors: $("#new-authors")
+                .val()
+                .split(",")
+                .map((a) => a.trim()),
+        };
+
+        if (validateBook(newBook)) {
+            state.books.push(newBook);
+            renderTab("new");
+            showNotification("Книга успешно добавлена!");
+        }
+    };
+
+    // Валидация данных книги
+    const validateBook = (book) => {
+        return (
+            book.returnDate &&
+            book.holder.length > 0 &&
+            book.title.length > 0 &&
+            book.authors.length > 0
+        );
+    };
+
+    // Вспомогательные функции
+    const showNotification = (message) => {
+        const $note = $(`<div class="notification">${message}</div>`);
+        $("body").append($note);
+        setTimeout(() => $note.remove(), 3000);
+    };
+
+    // Публичные методы
+    return {
+        init: init,
+    };
+})();
+
+// Инициализация приложения после загрузки документа
+$(document).ready(() => LibraryApp.init());
+</file>
+
+<file path="stylesheets/reset.css">
+/* http://meyerweb.com/eric/tools/css/reset/
+v2.0 | 20110126
+License: none (public domain)
+*/
+html,
+body,
+div,
+span,
+applet,
+object,
+iframe,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+a,
+abbr,
+acronym,
+address,
+big,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+s,
+samp,
+small,
+strike,
+strong,
+sub,
+sup,
+tt,
+var,
+b,
+u,
+i,
+center,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+embed,
+figure,
+figcaption,
+footer,
+header,
+hgroup,
+menu,
+nav,
+output,
+ruby,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+    display: block;
+}
+body {
+    line-height: 1;
+}
+ol,
+ul {
+    list-style: none;
+}
+blockquote,
+q {
+    quotes: none;
+}
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+    content: "";
+    content: none;
+}
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+</file>
+
+<file path="stylesheets/style.css">
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f5f5;
+}
+
+/* Общие стили карточек */
+.book-item {
+    background: #fff;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.book-item:hover {
+    transform: translateY(-2px);
+}
+
+.book-title {
+    margin: 0 0 12px 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.book-meta {
+    padding: 0;
+}
+
+.book-meta p {
+    margin: 8px 0;
+    color: #4a5568;
+    font-size: 0.9rem;
+}
+
+/* Стили вкладок */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin: 24px 0;
+    padding-bottom: 2px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.tab {
+    padding: 12px 32px;
+    background: #f8fafc;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+    color: #64748b;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #e2e8f0;
+    border-bottom: none;
+}
+
+.tab.active {
+    background: #4CAF50;
+    color: white;
+    transform: translateY(0);
+    border-color: #4CAF50;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Блок фильтров */
+.filter-section {
+    margin: 24px 0;
+    padding: 24px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.filter-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.filter-input {
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease;
+    background: #f8fafc;
+}
+
+.filter-input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+#apply-filters {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#apply-filters:hover {
+    background: #45a049;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#apply-filters:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 768px) {
+    .tabs {
+        flex-wrap: wrap;
+    }
+    
+    .tab {
+        flex: 1 1 100%;
+        text-align: center;
+        border-radius: 8px;
+        margin-bottom: 8px;
+    }
+    
+    .filter-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+.add-form {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.add-form h2 {
+    color: #2d3748;
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.add-form input {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #f8fafc;
+    transition: all 0.2s ease;
+}
+
+.add-form input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.add-form input::placeholder {
+    color: #94a3b8;
+}
+
+.primary-button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    width: 100%;
+    font-size: 1rem;
+    margin-top: 16px;
+}
+
+.primary-button:hover {
+    background: #45a049;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.primary-button:active {
+    transform: scale(0.98);
+}
+
+/* Адаптивность формы */
+@media (max-width: 640px) {
+    .add-form {
+        padding: 24px;
+        margin: 20px 16px;
+    }
+    
+    .add-form h2 {
+        font-size: 1.3rem;
+    }
+}
+</file>
+
+</files>

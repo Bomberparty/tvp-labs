@@ -1,189 +1,202 @@
-$(document).ready(function () {
-    let books = [];
-    let filteredBooks = [];
+// Основной модуль приложения
+const LibraryApp = (() => {
+    // Конфигурация
+    const config = {
+        dataUrl: "data/books.json",
+        tabs: ["new", "old", "filter", "add"],
+    };
 
-    $.getJSON("data/books.json", function (data) {
-        books = data;
-        filteredBooks = [...books];
-        initializeApp();
-    });
+    // Состояние приложения
+    let state = {
+        books: [],
+        filteredBooks: [],
+    };
 
-    function initializeApp() {
-        $(".tab").click(function () {
+    // Инициализация приложения
+    const init = () => {
+        loadData().then(() => {
+            setupEventListeners();
+            renderTab("new");
+        });
+    };
+
+    // Загрузка данных
+    const loadData = () => {
+        return $.getJSON(config.dataUrl)
+            .done((data) => (state.books = data))
+            .fail(() => console.error("Ошибка загрузки данных"));
+    };
+
+    // Настройка обработчиков событий
+    const setupEventListeners = () => {
+        $(document).on("click", ".tab", function () {
+            const tab = $(this).data("tab");
             $(".tab").removeClass("active");
             $(this).addClass("active");
-            renderContent($(this).data("tab"));
+            renderTab(tab);
         });
 
-        $("#apply-filters").click(applyFilters);
+        $(document).on("click", "#apply-filters", applyFilters);
+        $(document).on("click", "#add-book", addBookHandler);
+    };
 
-        renderContent("new");
-    }
-
-    function applyFilters() {
-        const dateFilter = $("#filter-date").val();
-        const holderFilter = $("#filter-holder").val().toLowerCase();
-        const authorsFilter = $("#filter-authors")
-            .val()
-            .toLowerCase()
-            .split(",")
-            .map((a) => a.trim());
-
-        filteredBooks = books.filter((book) => {
-            // Фильтр по дате
-            if (dateFilter && book.returnDate !== dateFilter) return false;
-
-            // Фильтр по ФИО
-            if (
-                holderFilter &&
-                !book.holder.toLowerCase().includes(holderFilter)
-            )
-                return false;
-
-            // Фильтр по авторам
-            if (authorsFilter.length > 0) {
-                const bookAuthors = book.authors.map((a) => a.toLowerCase());
-                return authorsFilter.every((a) => bookAuthors.includes(a));
-            }
-
-            return true;
-        });
-
-        renderContent($(".tab.active").data("tab"));
-    }
-
-    function renderContent(tab) {
+    // Рендер активной вкладки
+    const renderTab = (tabId) => {
         $(".content").empty();
-        let booksToShow = [...filteredBooks];
 
-        switch (tab) {
+        switch (tabId) {
             case "new":
-                booksToShow
-                    .reverse()
-                    .forEach((book) =>
-                        $(".content").append(createBookElement(book)),
-                    );
+                renderBooks([...state.books].reverse());
                 break;
             case "old":
-                booksToShow.forEach((book) =>
-                    $(".content").append(createBookElement(book)),
-                );
+                renderBooks(state.books);
                 break;
-            case "authors":
-                renderByAuthors(booksToShow);
+            case "filter":
+                renderFilterTab();
                 break;
             case "add":
                 renderAddForm();
                 break;
         }
-    }
-});
+    };
 
-function initializeApp(books) {
-    // Обработчики вкладок
-    $(".tabs a span").click(function () {
-        $(".tabs a span").removeClass("active");
-        $(this).addClass("active");
-        $(".content").empty();
+    // Общий рендер книг
+    const renderBooks = (books) => {
+        const $container = $('<div class="books-container">');
+        books.forEach((book) => $container.append(createBookCard(book)));
+        $(".content").append($container);
+    };
 
-        const tabIndex = $(this).parent().index();
-        switch (tabIndex) {
-            case 0: // Новые
-                renderNewBooks(books);
-                break;
-            case 1: // Старые
-                renderOldBooks(books);
-                break;
-            case 2: // Авторы
-                renderByAuthors(books);
-                break;
-            case 3: // Добавить
-                renderAddBookForm();
-                break;
-        }
-    });
+    // Создание карточки книги
+    const createBookCard = (book) => {
+        return $(`
+            <div class="book-item">
+                <h3 class="book-title">${book.title}</h3>
+                <div class="book-meta">
+                    <p>Держатель: <span>${book.holder}</span></p>
+                    <p>Авторы: <span>${book.authors.join(", ")}</span></p>
+                    <p>Дата возврата: <span>${book.returnDate}</span></p>
+                    <p>Издательство: <span>${book.publisher} (${
+            book.year
+        })</span></p>
+                </div>
+            </div>
+        `);
+    };
 
-    // Запуск первой вкладки
-    $(".tabs a:first-child span").trigger("click");
-}
+    // Рендер вкладки фильтров
+    const renderFilterTab = () => {
+        const filterHTML = `
+            <div class="filter-panel">
+                <div class="filter-group">
+                    <input type="date" id="filter-date" class="filter-input" 
+                           placeholder="Дата возврата">
+                    <input type="text" id="filter-holder" class="filter-input" 
+                           placeholder="ФИО держателя">
+                    <input type="text" id="filter-authors" class="filter-input" 
+                           placeholder="Авторы (через запятую)">
+                </div>
+                <button id="apply-filters" class="primary-button">Применить фильтры</button>
+                <div id="filter-results" class="books-container"></div>
+            </div>
+        `;
 
-// Отображение новых книг (обратный порядок)
-function renderNewBooks(books) {
-    const reversedBooks = [...books].reverse();
-    reversedBooks.forEach((book) => {
-        $(".content").append(createBookElement(book));
-    });
-}
+        $(".content").html(filterHTML);
+        renderBooks(state.books); // Показ всех книг по умолчанию
+    };
 
-// Отображение старых книг (прямой порядок)
-function renderOldBooks(books) {
-    books.forEach((book) => {
-        $(".content").append(createBookElement(book));
-    });
-}
+    // Применение фильтров
+    const applyFilters = () => {
+        const filters = {
+            date: $("#filter-date").val(),
+            holder: $("#filter-holder").val().trim().toLowerCase(),
+            authors: $("#filter-authors")
+                .val()
+                .split(",")
+                .map((a) => a.trim().toLowerCase()),
+        };
 
-// Группировка по авторам
-function renderByAuthors(books) {
-    const authorsMap = {};
-    books.forEach((book) => {
-        book.authors.forEach((author) => {
-            if (!authorsMap[author]) authorsMap[author] = [];
-            authorsMap[author].push(book);
+        state.filteredBooks = state.books.filter((book) => {
+            const matchesDate =
+                !filters.date || book.returnDate === filters.date;
+            const matchesHolder =
+                !filters.holder ||
+                book.holder.toLowerCase().includes(filters.holder);
+            const matchesAuthors =
+                filters.authors[0] === "" ||
+                filters.authors.some((a) =>
+                    book.authors.some((b) => b.toLowerCase().includes(a)),
+                );
+
+            return matchesDate && matchesHolder && matchesAuthors;
         });
-    });
 
-    for (const author in authorsMap) {
-        const $group = $("<div>").addClass("author-group");
-        $group.append($("<h3>").text(author));
-        authorsMap[author].forEach((book) => {
-            $group.append(createBookElement(book));
-        });
-        $(".content").append($group);
-    }
-}
+        $("#filter-results").empty();
+        state.filteredBooks.forEach((book) =>
+            $("#filter-results").append(createBookCard(book)),
+        );
+    };
 
-// Форма добавления книги
-function renderAddBookForm() {
-    const formHtml = `
-        <div class="add-form">
-            <input type="date" placeholder="Дата возврата" class="returnDate">
-            <input type="text" placeholder="ФИО держателя" class="holder">
-            <input type="text" placeholder="Название" class="title">
-            <input type="text" placeholder="Издательство" class="publisher">
-            <input type="number" placeholder="Год издания" class="year">
-            <input type="text" placeholder="Авторы (через запятую)" class="authors">
-            <button class="add-btn">Добавить</button>
-        </div>
-    `;
-    $(".content").html(formHtml);
+    // Рендер формы добавления
+    const renderAddForm = () => {
+        const formHTML = `
+            <div class="add-form">
+                <h2>Добавление новой книги</h2>
+                <input type="date" id="new-return-date" required>
+                <input type="text" id="new-holder" placeholder="ФИО держателя" required>
+                <input type="text" id="new-title" placeholder="Название книги" required>
+                <input type="text" id="new-publisher" placeholder="Издательство">
+                <input type="number" id="new-year" placeholder="Год издания">
+                <input type="text" id="new-authors" placeholder="Авторы (через запятую)" required>
+                <button id="add-book" class="primary-button">Добавить книгу</button>
+            </div>
+        `;
+        $(".content").html(formHTML);
+    };
 
-    $(".add-btn").click(function () {
+    // Обработчик добавления книги
+    const addBookHandler = () => {
         const newBook = {
-            returnDate: $(".returnDate").val(),
-            holder: $(".holder").val(),
-            title: $(".title").val(),
-            publisher: $(".publisher").val(),
-            year: parseInt($(".year").val()),
-            authors: $(".authors")
+            returnDate: $("#new-return-date").val(),
+            holder: $("#new-holder").val(),
+            title: $("#new-title").val(),
+            publisher: $("#new-publisher").val(),
+            year: $("#new-year").val(),
+            authors: $("#new-authors")
                 .val()
                 .split(",")
                 .map((a) => a.trim()),
         };
 
-        books.push(newBook);
-        alert("Книга добавлена!");
-    });
-}
+        if (validateBook(newBook)) {
+            state.books.push(newBook);
+            renderTab("new");
+            showNotification("Книга успешно добавлена!");
+        }
+    };
 
-// Создание элемента книги
-function createBookElement(book) {
-    return $(`
-        <div class="book-item">
-            <h3>${book.title}</h3>
-            <p>Держатель: ${book.holder}</p>
-            <p>Авторы: ${book.authors.join(", ")}</p>
-            <p>Издательство: ${book.publisher} (${book.year})</p>
-            <p>Дата возврата: ${book.returnDate}</p>
-        </div>
-    `);
-}
+    // Валидация данных книги
+    const validateBook = (book) => {
+        return (
+            book.returnDate &&
+            book.holder.length > 0 &&
+            book.title.length > 0 &&
+            book.authors.length > 0
+        );
+    };
+
+    // Вспомогательные функции
+    const showNotification = (message) => {
+        const $note = $(`<div class="notification">${message}</div>`);
+        $("body").append($note);
+        setTimeout(() => $note.remove(), 3000);
+    };
+
+    // Публичные методы
+    return {
+        init: init,
+    };
+})();
+
+// Инициализация приложения после загрузки документа
+$(document).ready(() => LibraryApp.init());
