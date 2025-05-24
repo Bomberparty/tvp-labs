@@ -164,6 +164,8 @@ $(document).ready(() => {
                 year: $("#new-year").val(),
                 authors: $("#new-authors").val().split(","),
             });
+            $(".content").empty();
+            $(".content").html(formHTML);
         });
     }
 });
