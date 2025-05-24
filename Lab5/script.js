@@ -249,7 +249,7 @@ function evaluateHand(hand) {
         resultElement.textContent = "Комбинация: Стрит (5 карт по порядку)";
         resultElement.style.color = "green";
     } else {
-        resultElement.textContent = "Комбинация: Нет игры";
+        resultElement.textContent = "Комбинация: Нет";
         resultElement.style.color = "red";
     }
 }
