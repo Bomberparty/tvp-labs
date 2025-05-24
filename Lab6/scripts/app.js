@@ -18,10 +18,10 @@ $(document).ready(() => {
         $(".content").empty();
         switch (tab) {
             case "new":
-                renderBooks(books.slice().reverse());
+                renderBooks(books.sort((a, b) => a.year - b.year).reverse());
                 break;
             case "old":
-                renderBooks(books);
+                renderBooks(books.sort((a, b) => a.year - b.year));
                 break;
             case "filter":
                 renderFilterTab();
@@ -122,7 +122,7 @@ $(document).ready(() => {
 
     function createBookCard(book) {
         const authorLabel = book.authors.length > 1 ? "Авторы" : "Автор";
-        
+
         return $(`
             <div class="book-item">
                 <h3 class="book-title">${book.title}</h3>
@@ -130,8 +130,12 @@ $(document).ready(() => {
                     <p>${authorLabel}: ${book.authors.join(", ")}</p>
                     <p>Держатель: ${book.holder}</p>
                     <p>Дата возврата: ${book.returnDate}</p>
-                    ${book.publisher ? `<p>Издательство: ${book.publisher}</p>` : ''}
-                    ${book.year ? `<p>Год издания: ${book.year}</p>` : ''}
+                    ${
+                        book.publisher
+                            ? `<p>Издательство: ${book.publisher}</p>`
+                            : ""
+                    }
+                    ${book.year ? `<p>Год издания: ${book.year}</p>` : ""}
                 </div>
             </div>
         `);
@@ -151,5 +155,15 @@ $(document).ready(() => {
             </div>
         `;
         $(".content").html(formHTML);
+        $("#add-book").click(() => {
+            books.push({
+                returnDate: $("#new-return-date").val(),
+                holder: $("#new-holder").val(),
+                title: $("#new-title").val(),
+                publisher: $("#new-publisher").val(),
+                year: $("#new-year").val(),
+                authors: $("#new-authors").val().split(","),
+            });
+        });
     }
 });
