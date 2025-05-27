@@ -1,24 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>Библиотека</title>
     <meta charset="UTF-8">
-    <link href="stylesheets/reset.css" rel="stylesheet">
-    <link href="stylesheets/style.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека</title>
+    <link href="stylesheets/reset.css" rel="stylesheet" type="text/css">
+    <link href="stylesheets/style.css" rel="stylesheet" type="text/css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
-    <main>
-        <div class="container">
-            <nav class="tabs">
-                <a href="#" class="tab active" data-tab="new">Новые</a>
-                <a href="#" class="tab" data-tab="old">Старые</a>
-                <a href="#" class="tab" data-tab="filter">Фильтры</a>
-                <a href="#" class="tab" data-tab="add">Добавить</a>
-            </nav>
-            <div class="content"></div>
+    <div class="container">
+        <div class="tabs">
+            <div class="tab" data-tab="new">Новые</div>
+            <div class="tab" data-tab="old">Старые</div>
+            <div class="tab" data-tab="filter">Фильтры</div>
+            <div class="tab" data-tab="add">Добавить</div>
         </div>
-    </main>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <main class="content"></main>
+    </div>
     <script src="scripts/app.js"></script>
 </body>
 </html>
