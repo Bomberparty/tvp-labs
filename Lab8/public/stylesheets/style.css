@@ -1,0 +1,160 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f5f5;
+    padding: 20px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    padding: 10px 20px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #495057;
+    transition: all 0.3s ease;
+}
+
+.tab.active {
+    background: #4CAF50;
+    color: white;
+}
+
+.filter-tab {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.filter-group {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.filter-input {
+    padding: 12px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #f8fafc;
+}
+
+.primary-button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.author-block {
+    background: white;
+    margin-top: 24px;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.author-name {
+    color: #2d3748;
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.books-list {
+    display: grid;
+    gap: 16px;
+}
+
+.book-item {
+    background: #fff;
+    margin-top: 10px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+
+.book-item:hover {
+    transform: translateY(-2px);
+}
+
+.book-title {
+    margin: 0 0 12px 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.book-meta p {
+    margin: 8px 0;
+    color: #4a5568;
+    font-size: 0.9rem;
+}
+
+.add-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.add-form h2 {
+    color: #2d3748;
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.add-form input {
+    display: block;
+    width: 80%;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #f8fafc;
+    transition: all 0.2s ease;
+}
+
+.add-form input::placeholder {
+    color: #94a3b8;
+}
+
+.primary-button:hover {
+    background: #45a049;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.primary-button:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 640px) {
+    .add-form {
+        padding: 24px;
+        margin: 20px 16px;
+    }
+    
+    .add-form h2 {
+        font-size: 1.3rem;
+    }
+}
