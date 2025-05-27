@@ -1,0 +1,18 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Библиотека
+    link(href="stylesheets/reset.css" rel="stylesheet" type="text/css")
+    link(href="stylesheets/style.css" rel="stylesheet" type="text/css")
+    script(src="https://code.jquery.com/jquery-3.6.0.min.js")
+  body
+    .container
+      .tabs
+        .tab(data-tab="new") Новые
+        .tab(data-tab="old") Старые
+        .tab(data-tab="filter") Фильтры
+        .tab(data-tab="add") Добавить
+      main.content
+    script(src="scripts/app.js")
