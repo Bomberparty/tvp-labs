@@ -1,8 +1,10 @@
+const API_URL="http://localhost:3000";
+
 $(document).ready(() => {
     let books = [];
 
     // Fetch books from the server
-    fetch("/api/books", {
+    fetch(`${API_URL}/api/books`, {
         method: "GET",
         headers: { "Accept": "application/json" }
     })
@@ -168,7 +170,7 @@ $(document).ready(() => {
                 authors: $("#new-authors").val()
             };
 
-            fetch("/api/books", {
+            fetch(`${API_URL}/api/books`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
