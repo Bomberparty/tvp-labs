@@ -4,6 +4,7 @@
   "description": "Lab8 - fully-featured MVC server",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "brpxd",
