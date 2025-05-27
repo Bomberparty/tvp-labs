@@ -1,6 +1,7 @@
 const express = require('express');
 const { Sequelize, DataTypes } = require('sequelize');
 const cors = require('cors');
+require('dotenv').config();
 const app = express();
 
 app.use(
@@ -22,8 +23,8 @@ app.use(function (req, res, next) {
 
 
 // Database connection to MSSQL Server
-const sequelize = new Sequelize('library_db', 'your_username', 'your_password', {
-  host: 'localhost',
+const sequelize = new Sequelize(process.env.DB_NAME, process.env.DB_USER, process.env.DB_PASSWORD, {
+  host: process.env.DB_HOST,
   dialect: 'mssql',
   dialectModule: require('tedious'),
 });
