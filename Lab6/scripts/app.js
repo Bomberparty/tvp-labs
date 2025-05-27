@@ -1,13 +1,22 @@
 $(document).ready(() => {
     let books = [];
 
-    $.getJSON("data/books.json")
-        .done((data) => {
+    // Fetch books from the server
+    fetch("/api/books", {
+        method: "GET",
+        headers: { "Accept": "application/json" }
+    })
+        .then(response => {
+            if (response.ok) return response.json();
+            throw new Error("Ошибка загрузки данных");
+        })
+        .then(data => {
             books = data;
             renderTab("new");
         })
-        .fail(() => console.error("Ошибка загрузки данных"));
+        .catch(error => console.error(error));
 
+    // Tab click handler
     $(".tab").click(function () {
         $(".tab").removeClass("active");
         $(this).addClass("active");
@@ -18,7 +27,7 @@ $(document).ready(() => {
         $(".content").empty();
         switch (tab) {
             case "new":
-                renderBooks(books.sort((a, b) => a.year - b.year).reverse());
+                renderBooks(books.sort((a, b) => b.year - a.year));
                 break;
             case "old":
                 renderBooks(books.sort((a, b) => a.year - b.year));
@@ -39,17 +48,16 @@ $(document).ready(() => {
             authors: $("#filter-authors")
                 .val()
                 .split(",")
-                .map((a) => a.trim().toLowerCase()),
+                .map(a => a.trim().toLowerCase())
         };
 
         const filtered = books.filter(
-            (book) =>
+            book =>
                 (!filters.date || book.returnDate === filters.date) &&
-                (!filters.holder ||
-                    book.holder.toLowerCase().includes(filters.holder)) &&
-                filters.authors.every((a) =>
-                    book.authors.some((b) => b.toLowerCase().includes(a)),
-                ),
+                (!filters.holder || book.holder.toLowerCase().includes(filters.holder)) &&
+                (filters.authors.length === 0 || filters.authors.every(a =>
+                    book.authors.some(b => b.toLowerCase().includes(a)))
+                )
         );
 
         $("#filter-results").empty();
@@ -58,10 +66,10 @@ $(document).ready(() => {
 
     function groupByAuthors(books) {
         const groups = {};
-        books.forEach((book) => {
-            book.authors.forEach((author) => {
+        books.forEach(book => {
+            book.authors.forEach(author => {
                 if (!groups[author]) groups[author] = [];
-                if (!groups[author].some((b) => b.title === book.title)) {
+                if (!groups[author].some(b => b.title === book.title)) {
                     groups[author].push(book);
                 }
             });
@@ -81,10 +89,10 @@ $(document).ready(() => {
                 </div>
             `);
 
-            books.forEach((book) => {
+            books.forEach(book => {
                 $block.find(".books-list").append(`
                     <div class="book-item">
-                        <h3 class="book-title">${book.title}</h3>
+                        <h4 class="book-title">${book.title}</h4>
                         <div class="book-meta">
                             <p>Держатель: ${book.holder}</p>
                             <p>Дата возврата: ${book.returnDate}</p>
@@ -101,12 +109,12 @@ $(document).ready(() => {
         const html = `
             <div class="filter-tab">
                 <div class="filter-group">
-                    <input type="date" id="filter-date" class="filter-input" placeholder="Дата возврата">
-                    <input type="text" id="filter-holder" class="filter-input" placeholder="ФИО держателя">
-                    <input type="text" id="filter-authors" class="filter-input" placeholder="Авторы (через запятую)">
+                    <input id="filter-date" class="filter-input" type="date" placeholder="Дата возврата">
+                    <input id="filter-holder" class="filter-input" placeholder="Держатель">
+                    <input id="filter-authors" class="filter-input" placeholder="Авторы (через запятую)">
                 </div>
                 <button id="apply" class="primary-button">Применить фильтры</button>
-                <div id="filter-results" class="books-container"></div>
+                <div id="filter-results"></div>
             </div>
         `;
         $(".content").html(html);
@@ -115,26 +123,21 @@ $(document).ready(() => {
     }
 
     function renderBooks(books) {
-        const $container = $('<div class="books-container">');
-        books.forEach((book) => $container.append(createBookCard(book)));
+        const $container = $('<div></div>');
+        books.forEach(book => $container.append(createBookCard(book)));
         $(".content").append($container);
     }
 
     function createBookCard(book) {
         const authorLabel = book.authors.length > 1 ? "Авторы" : "Автор";
-
         return $(`
             <div class="book-item">
-                <h3 class="book-title">${book.title}</h3>
+                <h4 class="book-title">${book.title}</h4>
                 <div class="book-meta">
                     <p>${authorLabel}: ${book.authors.join(", ")}</p>
                     <p>Держатель: ${book.holder}</p>
                     <p>Дата возврата: ${book.returnDate}</p>
-                    ${
-                        book.publisher
-                            ? `<p>Издательство: ${book.publisher}</p>`
-                            : ""
-                    }
+                    ${book.publisher ? `<p>Издательство: ${book.publisher}</p>` : ""}
                     ${book.year ? `<p>Год издания: ${book.year}</p>` : ""}
                 </div>
             </div>
@@ -145,27 +148,43 @@ $(document).ready(() => {
         const formHTML = `
             <div class="add-form">
                 <h2>Добавление новой книги</h2>
-                <input type="date" id="new-return-date" required>
-                <input type="text" id="new-holder" placeholder="ФИО держателя" required>
-                <input type="text" id="new-title" placeholder="Название книги" required>
-                <input type="text" id="new-publisher" placeholder="Издательство">
-                <input type="number" id="new-year" placeholder="Год издания">
-                <input type="text" id="new-authors" placeholder="Авторы (через запятую)" required>
+                <input id="new-title" placeholder="Название" required>
+                <input id="new-holder" placeholder="Держатель" required>
+                <input id="new-return-date" type="date" placeholder="Дата возврата" required>
+                <input id="new-publisher" placeholder="Издательство">
+                <input id="new-year" type="number" placeholder="Год издания">
+                <input id="new-authors" placeholder="Авторы (через запятую)">
                 <button id="add-book" class="primary-button">Добавить книгу</button>
             </div>
         `;
         $(".content").html(formHTML);
         $("#add-book").click(() => {
-            books.push({
-                returnDate: $("#new-return-date").val(),
-                holder: $("#new-holder").val(),
+            const newBook = {
                 title: $("#new-title").val(),
+                holder: $("#new-holder").val(),
+                returnDate: $("#new-return-date").val(),
                 publisher: $("#new-publisher").val(),
                 year: $("#new-year").val(),
-                authors: $("#new-authors").val().split(","),
-            });
-            $(".content").empty();
-            $(".content").html(formHTML);
+                authors: $("#new-authors").val()
+            };
+
+            fetch("/api/books", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify(newBook)
+            })
+                .then(response => {
+                    if (response.ok) return response.json();
+                    throw new Error("Ошибка добавления книги");
+                })
+                .then(book => {
+                    books.push(book);
+                    renderAddForm(); // Re-render form to clear inputs
+                })
+                .catch(error => console.error(error));
         });
     }
 });
